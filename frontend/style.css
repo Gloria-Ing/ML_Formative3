@@ -1,0 +1,209 @@
+/* =====================
+   GLOBAL
+===================== */
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #e0f2fe, #f8fafc);
+    color: #1f2933;
+    align-items: center;
+}
+
+/* =====================
+   CONTAINER
+===================== */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 10px;
+}
+
+/* =====================
+   HEADINGS
+===================== */
+h1 {
+    text-align: center;
+    color: #0f766e;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* =====================
+   CARDS
+===================== */
+.card {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    padding: 12px;
+    margin: 12px auto; /* centers the card horizontally */
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(15, 118, 110, 0.12);
+    width: 80%;
+
+    /* Optional: center content inside the card */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* =====================
+   FORM
+===================== */
+.grid-form {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.grid-form input,
+.grid-form select {
+    align-items: center;
+    padding: 5px 6px;
+    font-size: 11px;
+    background: #f8fafc;
+    color: #1e293b;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+   
+
+  
+}
+
+.grid-form input:focus,
+.grid-form select:focus {
+    outline: none;
+    border-color: #0f766e;
+    
+}
+
+.grid-form button {
+    grid-column: span 3;
+    padding: 6px;
+    font-size: 12px;
+    background: #0f766e;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 20%;
+    justify-self: center;
+    
+}
+
+.grid-form button:hover {
+    background: #14b8a6;
+}
+
+/* =====================
+   RESULT BOX
+===================== */
+.result-box {
+    margin-top: 8px;
+    font-size: 12px;
+    color: #0f172a;
+}
+
+/* =====================
+   CSV CONTROLS
+===================== */
+.csv-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    padding: 10px;
+}
+
+.csv-controls button {
+    padding: 5px 8px;
+    font-size: 11px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.csv-controls button:hover {
+    background: #0369a1;
+}
+
+/* =====================
+   TABLE
+===================== */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#logsTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    table-layout: fixed;
+}
+
+#logsTable th,
+#logsTable td {
+    padding: 6px 4px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+#logsTable th {
+    background: #0f766e;
+    color: white;
+    font-size: 11px;
+}
+
+#logsTable tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+#logsTable tr:hover {
+    background: #e0f2fe;
+}
+
+/* =====================
+   RESPONSIVE HIDING
+===================== */
+@media (max-width: 900px) {
+    .grid-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #logsTable th:nth-child(1),
+    #logsTable td:nth-child(1),
+    #logsTable th:nth-child(2),
+    #logsTable td:nth-child(2) {
+        display: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-form {
+        grid-template-columns: 1fr;
+    }
+
+    #logsTable th:nth-child(3),
+    #logsTable td:nth-child(3),
+    #logsTable th:nth-child(4),
+    #logsTable td:nth-child(4) {
+        display: none;
+    }
+}

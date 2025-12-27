@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Loan Payment Prediction</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('frontend', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <h1>Loan Payment System</h1>
+    <section class="card">
+      <h2>Single Prediction</h2>
+
+      <form id="singleForm" class="grid-form">
+        <input
+          type="number"
+          step="any"
+          name="annual_income"
+          placeholder="Annual Income"
+          required
+        />
+        <input
+          type="number"
+          step="any"
+          name="debt_to_income_ratio"
+          placeholder="Debt to Income Ratio"
+          required
+        />
+        <input
+          type="number"
+          step="any"
+          name="credit_score"
+          placeholder="Credit Score"
+          required
+        />
+        <input
+          type="number"
+          step="any"
+          name="loan_amount"
+          placeholder="Loan Amount"
+          required
+        />
+        <input
+          type="number"
+          step="any"
+          name="interest_rate"
+          placeholder="Interest Rate"
+          required
+        />
+
+        <select name="gender" required>
+          <option value="">Gender</option>
+          <option>Male</option>
+          <option>Female</option>
+        </select>
+
+        <select name="marital_status" required>
+          <option value="">Marital Status</option>
+          <option>Single</option>
+          <option>Married</option>
+        </select>
+
+        <select name="education_level" required>
+          <option value="">Education Level</option>
+          <option>High School</option>
+          <option>Bachelor's</option>
+          <option>Master's</option>
+        </select>
+
+        <select name="employment_status" required>
+          <option value="">Employment Status</option>
+          <option>Employed</option>
+          <option>Self-employed</option>
+          <option>Unemployed</option>
+          <option>Student</option>
+          <option>Retired</option>
+        </select>
+
+        <select name="loan_purpose" required>
+          <option value="">Loan Purpose</option>
+          <option>Business</option>
+          <option>Education</option>
+          <option>Building</option>
+          <option>Car</option>
+          <option>Medical</option>
+        </select>
+
+        <select name="grade_subgrade" required>
+          <option value="">Loan Grade</option>
+          <option>A</option>
+          <option>B</option>
+          <option>C</option>
+          <option>D</option>
+          <option>E</option>
+        </select>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      <div id="singleResult" class="result-box"></div>
+    </section>
+    <section class="card">
+      <h2>Batch Prediction (CSV Upload)</h2>
+      <input type="file" id="csvInput" />
+      <button id="csvPredictBtn">CSV Predict</button>
+
+      <div class="table-wrapper">
+        <table id="csvTable"></table>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Prediction History</h2>
+      <button onclick="loadLogs()">History</button>
+
+      <div class="table-wrapper">
+        <table id="logsTable"></table>
+      </div>
+    </section>
+
+    <script src="{{ url_for('frontend', filename='script.js') }}"></script>
+  </body>
+</html>
